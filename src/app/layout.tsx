@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rushikesh Mishra | AI Full Stack Developer",
+  title: "Rushikesh Mishra",
   description:
     "Portfolio of Rushikesh Mishra — AI Full Stack Developer specializing in AI agents, LLM applications and scalable web solutions.",
 };
