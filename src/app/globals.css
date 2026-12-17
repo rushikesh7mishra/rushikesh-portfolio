@@ -8,11 +8,13 @@
   --gold-light: #E8D3A2;
   --muted: #B7AA98;
   --border: rgba(198, 161, 91, 0.25);
+
+  font-size: 14px;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -20,6 +22,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
   -webkit-font-smoothing: antialiased;
 }
 

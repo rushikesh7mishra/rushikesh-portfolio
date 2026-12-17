@@ -7,6 +7,8 @@ import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import ScrollProgress from "@/components/ScrollProgress";
+
 
 export default function Home() {
   return (
@@ -19,6 +21,8 @@ export default function Home() {
       <Projects />
       <Contact />
       <Footer />
+
+      <ScrollProgress />
     </main>
   );
 }

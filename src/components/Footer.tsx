@@ -27,7 +27,7 @@ const socialLinks = [
   },
   {
     name: "Instagram",
-    href: "https://instagram.com/",
+    href: "https://www.instagram.com/mishra.rushikesh?bqrl=amNzNmJyOG1uZHNi",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
         <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -38,7 +38,7 @@ const socialLinks = [
   },
   {
     name: "Twitter / X",
-    href: "https://x.com/",
+    href: "https://x.com/RushikeshMishr8",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
         <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.5L5.48 22H2.34l7.25-8.29L1.8 2h6.4l4.43 6.97L18.9 2Zm-1.1 18h1.73L7.27 3.89H5.4L17.8 20Z" />

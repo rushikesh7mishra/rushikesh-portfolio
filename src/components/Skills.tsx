@@ -87,26 +87,66 @@ const skillGroups = [
   },
 ];
 
+const headingVariants = {
+  hidden: { opacity: 0, y: 25 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: "easeOut" as const },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
 export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden bg-[#101010] px-6 py-24 sm:py-32"
+      className="relative overflow-hidden bg-[#101010] px-6 pt-12 pb-3 sm:pt-16 sm:pb-3"
     >
-      <div className="pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full bg-[#C6A15B]/[0.05] blur-[120px]" />
+      {/* Animated Background Glow */}
+      <motion.div
+        animate={{
+          opacity: [0.35, 0.75, 0.35],
+          scale: [1, 1.15, 1],
+          x: [0, -25, 0],
+        }}
+        transition={{
+          duration: 10,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full bg-[#C6A15B]/[0.05] blur-[120px]"
+      />
 
       <div className="relative mx-auto max-w-7xl">
-
         {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          variants={headingVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
           className="mb-14"
         >
           <div className="mb-5 flex items-center gap-3">
-            <span className="h-px w-10 bg-[#C6A15B]" />
+            <motion.span
+              initial={{ width: 0 }}
+              whileInView={{ width: 40 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="h-px bg-[#C6A15B]"
+            />
+
             <span className="text-xs font-semibold tracking-[0.3em] text-[#C6A15B]">
               MY TECH STACK
             </span>
@@ -122,50 +162,83 @@ export default function Skills() {
           </p>
         </motion.div>
 
-        {/* 6 Cards - 3 Columns x 2 Rows */}
-        <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map((group, index) => {
+        {/* Skill Cards */}
+        <motion.div
+          variants={{
+            hidden: {},
+            visible: {
+              transition: {
+                staggerChildren: 0.13,
+              },
+            },
+          }}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {skillGroups.map((group) => {
             const Icon = group.icon;
 
             return (
               <motion.div
                 key={group.title}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.6,
-                  delay: (index % 3) * 0.1,
+                variants={cardVariants}
+                whileHover={{
+                  y: -6,
+                  transition: { duration: 0.3 },
                 }}
-                className="group min-h-[220px] border-l border-[#C6A15B]/35 py-6 pl-6 pr-3 transition duration-300 hover:border-[#C6A15B]"
+                className="group relative min-h-[220px] border-l border-[#C6A15B]/35 py-6 pl-6 pr-3 transition-colors duration-500 hover:border-[#C6A15B]"
               >
-                <div className="mb-7 flex items-center gap-4">
-                  <Icon
-                    size={22}
-                    strokeWidth={1.6}
-                    className="text-[#C6A15B] transition duration-300 group-hover:scale-110"
-                  />
+                {/* Subtle Hover Glow */}
+                <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#C6A15B]/[0.04] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-                  <h3 className="font-mono text-base font-bold tracking-wide text-[#F1E8D7]">
+                {/* Category Heading */}
+                <div className="mb-7 flex items-center gap-4">
+                  <motion.div
+                    whileHover={{
+                      scale: 1.15,
+                      rotate: 8,
+                    }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Icon
+                      size={22}
+                      strokeWidth={1.6}
+                      className="text-[#C6A15B]"
+                    />
+                  </motion.div>
+
+                  <h3 className="font-mono text-base font-bold tracking-wide text-[#F1E8D7] transition-colors duration-300 group-hover:text-[#E8D3A2]">
                     {group.title}
                   </h3>
                 </div>
 
+                {/* Individual Skills */}
                 <div className="flex flex-wrap gap-x-4 gap-y-3">
-                  {group.skills.map((skill) => (
-                    <span
+                  {group.skills.map((skill, skillIndex) => (
+                    <motion.span
                       key={skill}
-                      className="inline-flex items-start gap-2 font-mono text-sm leading-6 text-[#B7AA98] transition duration-300 hover:text-[#C6A15B]"
+                      initial={{ opacity: 0, x: -8 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.35,
+                        delay: skillIndex * 0.035,
+                      }}
+                      className="inline-flex cursor-default items-start gap-2 font-mono text-sm leading-6 text-[#B7AA98] transition-colors duration-300 hover:text-[#C6A15B]"
                     >
-                      <span className="font-bold text-[#C6A15B]">&gt;</span>
+                      <span className="font-bold text-[#C6A15B]">
+                        &gt;
+                      </span>
                       {skill}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
               </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
